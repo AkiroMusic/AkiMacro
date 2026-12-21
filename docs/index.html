@@ -53,8 +53,8 @@
       <p class="sub">AkiMacro is a general-purpose mouse macro tool for Windows 10/11, built with WPF and .NET 10. It binds auto rotation and a two-button combo to your mouse side buttons, executed by a Win32 SendInput engine guarded by a global input lock. It requests UAC elevation automatically and follows an MVVM architecture with unit-testable input abstractions.</p>
     </div>
     <div class="feature-grid">
-          <article class="feature-card material-liquid double-bezel spring-in wide" style="animation-delay:80ms"><div class="f-icon">🖱️</div><h3>X1 — Auto Rotation</h3><p>While held, moves the mouse smoothly to the right: 20 ms polling with 20 micro-steps.</p></article>
-          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:140ms"><div class="f-icon">⚡</div><h3>X2 — Two-Button Macro</h3><p>Left button held, right button tap, release — repeated twice per trigger.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in wide" style="animation-delay:80ms"><div class="f-icon">🖱️</div><h3>X1 — Auto Rotation</h3><p>While held, each sweep moves the mouse 1920px to the right: 20 micro-steps of 96px (~300ms per sweep at Windows' default timer resolution), polling every 20ms until released.</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:140ms"><div class="f-icon">⚡</div><h3>X2 — Two-Button Macro</h3><p>While held, repeats a round of two cycles: left button down → ~200ms → right button down/up → ~140ms → left button up → ~130ms (~0.9s per round).</p></article>
           <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:200ms"><div class="f-icon">🛡️</div><h3>Thread safety</h3><p>A global input lock (InputLock.SyncRoot) ensures only one Worker simulates input at a time.</p></article>
           <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:260ms"><div class="f-icon">🔐</div><h3>Automatic elevation</h3><p>Checks for administrator privileges at startup and triggers UAC when not running elevated.</p></article>
           <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:320ms"><div class="f-icon">⚙️</div><h3>Error handling</h3><p>Automatically stops and reports an error when SendInput fails.</p></article>
@@ -104,8 +104,8 @@ dotnet publish AkiMacro.csproj -c Release -r win-x64 --self-contained true -p:Pu
       <p class="sub">AkiMacro 是一款面向 Windows 10/11 的通用鼠标宏工具，基于 WPF 与 .NET 10 构建。它将自动旋转与双键组合宏绑定到鼠标侧键，由 Win32 SendInput 引擎执行，并以全局输入锁保障线程安全。程序启动时自动请求 UAC 提权，采用 MVVM 架构，输入层可单元测试。</p>
     </div>
     <div class="feature-grid">
-          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:80ms"><div class="f-icon">🖱️</div><h3>X1 — 自动旋转</h3><p>按住时鼠标平滑向右移动：20ms 轮询，20 个微步。</p></article>
-          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:140ms"><div class="f-icon">⚡</div><h3>X2 — 双键宏</h3><p>左键按住 → 右键点按 → 松开，每次触发循环两次。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:80ms"><div class="f-icon">🖱️</div><h3>X1 — 自动旋转</h3><p>按住时每次扫动向鼠标向右移动 1920px：20 个 96px 微步（Windows 默认计时精度下每次扫动约 300ms），每 20ms 轮询一次直至松开。</p></article>
+          <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:140ms"><div class="f-icon">⚡</div><h3>X2 — 双键宏</h3><p>按住时持续循环执行（每轮 2 个循环，每轮约 0.9 秒）：左键按下 → 约 200ms → 右键按下/松开 → 约 140ms → 左键松开 → 约 130ms。</p></article>
           <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:200ms"><div class="f-icon">🛡️</div><h3>线程安全</h3><p>全局输入锁（InputLock.SyncRoot）确保同一时间只有一个 Worker 模拟输入。</p></article>
           <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:260ms"><div class="f-icon">🔐</div><h3>自动提权</h3><p>启动时检测管理员权限，非管理员运行时自动触发 UAC。</p></article>
           <article class="feature-card material-liquid double-bezel spring-in" style="animation-delay:320ms"><div class="f-icon">⚙️</div><h3>错误处理</h3><p>SendInput 失败时自动停止并上报错误。</p></article>

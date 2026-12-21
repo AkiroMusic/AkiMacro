@@ -10,22 +10,23 @@ public class RotationWorker : MacroWorkerBase
     private const int PixelsPerSubStep = ScreenWidth / SubSteps;
     private const int SubStepDelayMs = PollIntervalMs / SubSteps;
 
-    protected override void Run(IButtonStateProvider buttonState, IInputSimulator inputSim)
+    protected override void Run(IButtonStateProvider buttonState, IInputSimulator inputSim, CancellationToken token)
     {
-        while (!_cts.IsCancellationRequested)
+        while (!token.IsCancellationRequested)
         {
-            if (buttonState.IsXButton1Pressed() && 
+            if (buttonState.IsXButton1Pressed() &&
                 Monitor.TryEnter(InputLock.SyncRoot, TimeSpan.FromMilliseconds(10)))
             {
+                bool failed = false;
                 try
                 {
                     for (int i = 0; i < SubSteps; i++)
                     {
-                        if (_cts.IsCancellationRequested) return;
+                        if (token.IsCancellationRequested) return;
                         if (!inputSim.MoveMouseBy(PixelsPerSubStep, 0))
                         {
-                            ReportError("旋转宏：输入模拟失败，请检查是否以管理员权限运行");
-                            return;
+                            failed = true;
+                            break;
                         }
                         Thread.Sleep(SubStepDelayMs);
                     }
@@ -34,8 +35,14 @@ public class RotationWorker : MacroWorkerBase
                 {
                     Monitor.Exit(InputLock.SyncRoot);
                 }
+
+                if (failed)
+                {
+                    ReportError("旋转宏：输入模拟失败，请检查是否以管理员权限运行");
+                    return;
+                }
             }
-            Thread.Sleep(PollIntervalMs);
+            if (token.WaitHandle.WaitOne(PollIntervalMs)) break;
         }
     }
 }

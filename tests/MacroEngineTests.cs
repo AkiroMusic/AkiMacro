@@ -16,9 +16,10 @@ public class MacroEngineTests
         var sim = new FakeInputSimulator();
 
         Assert.False(worker.IsRunning);
+        btn.X1Pressed = true;
         worker.Start(btn, sim);
+        Assert.True(SpinWait.SpinUntil(() => sim.Count > 0, 1500));
         Assert.True(worker.IsRunning);
-        Assert.True(SpinWait.SpinUntil(() => worker.IsRunning, 500));
         worker.Stop();
         Assert.False(worker.IsRunning);
     }
@@ -31,9 +32,10 @@ public class MacroEngineTests
         var sim = new FakeInputSimulator();
 
         Assert.False(worker.IsRunning);
+        btn.X2Pressed = true;
         worker.Start(btn, sim);
+        Assert.True(SpinWait.SpinUntil(() => sim.Count > 0, 1500));
         Assert.True(worker.IsRunning);
-        Assert.True(SpinWait.SpinUntil(() => worker.IsRunning, 500));
         worker.Stop();
         Assert.False(worker.IsRunning);
     }
@@ -59,23 +61,16 @@ public class MacroEngineTests
 
         btn.X2Pressed = true;
         worker.Start(btn, sim);
-        Thread.Sleep(150);
+        Assert.True(SpinWait.SpinUntil(() => sim.Count >= 8, 3000));
         worker.Stop();
         btn.X2Pressed = false;
 
-        var log = sim.CallLog;
-        Assert.Contains(log, c => c == "LeftButtonDown");
-        Assert.Contains(log, c => c == "RightButtonDown");
-        Assert.Contains(log, c => c == "RightButtonUp");
-        Assert.Contains(log, c => c == "LeftButtonUp");
-
-        int ld = log.FindIndex(c => c == "LeftButtonDown");
-        int rd = log.FindIndex(c => c == "RightButtonDown");
-        int ru = log.FindIndex(c => c == "RightButtonUp");
-        int lu = log.FindIndex(c => c == "LeftButtonUp");
-        Assert.True(ld < rd, "LeftButtonDown should precede RightButtonDown");
-        Assert.True(rd < ru, "RightButtonDown should precede RightButtonUp");
-        Assert.True(ru < lu, "RightButtonUp should precede LeftButtonUp");
+        var expected = new[]
+        {
+            "LeftButtonDown", "RightButtonDown", "RightButtonUp", "LeftButtonUp",
+            "LeftButtonDown", "RightButtonDown", "RightButtonUp", "LeftButtonUp"
+        };
+        Assert.Equal(expected, sim.CallLog.Take(8).ToArray());
     }
 
     [Fact]
@@ -115,8 +110,9 @@ public class MacroEngineTests
         var log = sim.CallLog;
         Assert.Contains(log, c => c == "LeftButtonDown");
 
-        int ldIdx = log.FindIndex(c => c == "LeftButtonDown");
-        int luIdx = log.FindLastIndex(c => c == "LeftButtonUp");
+        int ldIdx = log.ToList().FindIndex(c => c == "LeftButtonDown");
+        int luIdx = log.ToList().FindLastIndex(c => c == "LeftButtonUp");
+        Assert.True(ldIdx >= 0, "Should have called LeftButtonDown");
         Assert.True(luIdx >= 0, "Should have called LeftButtonUp to release held button");
     }
 
@@ -162,6 +158,7 @@ public class MacroEngineTests
 
         coord.StartAll();
         Assert.True(coord.AnyRunning);
+        Assert.Null(error);
 
         coord.StopAll();
         Assert.False(coord.AnyRunning);

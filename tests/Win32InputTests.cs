@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using AkiMacro.Input;
 using AkiMacro.Interop;
 using Xunit;
@@ -23,6 +24,31 @@ public class Win32InputTests
     }
 
     [Fact]
+    public void InputStruct_Layout_ShouldMatchWin32X64()
+    {
+        if (IntPtr.Size != 8) return;
+
+        Assert.Equal(40, Marshal.SizeOf<INPUT>());
+        Assert.Equal(0, (int)Marshal.OffsetOf<INPUT>("type"));
+        Assert.Equal(8, (int)Marshal.OffsetOf<INPUT>("union"));
+
+        Assert.Equal(32, Marshal.SizeOf<MOUSEINPUT>());
+        Assert.Equal(0, (int)Marshal.OffsetOf<MOUSEINPUT>("dx"));
+        Assert.Equal(4, (int)Marshal.OffsetOf<MOUSEINPUT>("dy"));
+        Assert.Equal(8, (int)Marshal.OffsetOf<MOUSEINPUT>("mouseData"));
+        Assert.Equal(12, (int)Marshal.OffsetOf<MOUSEINPUT>("dwFlags"));
+        Assert.Equal(16, (int)Marshal.OffsetOf<MOUSEINPUT>("time"));
+        Assert.Equal(24, (int)Marshal.OffsetOf<MOUSEINPUT>("dwExtraInfo"));
+
+        Assert.Equal(24, Marshal.SizeOf<KEYBDINPUT>());
+        Assert.Equal(0, (int)Marshal.OffsetOf<KEYBDINPUT>("wVk"));
+        Assert.Equal(2, (int)Marshal.OffsetOf<KEYBDINPUT>("wScan"));
+        Assert.Equal(4, (int)Marshal.OffsetOf<KEYBDINPUT>("dwFlags"));
+        Assert.Equal(8, (int)Marshal.OffsetOf<KEYBDINPUT>("time"));
+        Assert.Equal(16, (int)Marshal.OffsetOf<KEYBDINPUT>("dwExtraInfo"));
+    }
+
+    [Fact]
     public void FakeInputSimulator_Should_TrackCalls()
     {
         var fake = new FakeInputSimulator();
@@ -40,15 +66,6 @@ public class Win32InputTests
         fake.X2Pressed = false;
         Assert.True(fake.IsXButton1Pressed());
         Assert.False(fake.IsXButton2Pressed());
-    }
-
-    [Fact]
-    public void Win32InputSimulator_ShouldNotCrash_WhenCalled()
-    {
-        var sim = new Win32InputSimulator();
-        // These call real SendInput - just ensure no exception is thrown
-        var result = sim.MoveMouseBy(0, 0);
-        Assert.IsType<bool>(result);
     }
 
     [Fact]

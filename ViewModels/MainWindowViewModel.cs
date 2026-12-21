@@ -10,6 +10,7 @@ namespace AkiMacro.ViewModels;
 public class MainWindowViewModel : INotifyPropertyChanged
 {
     private readonly MacroCoordinator _coordinator;
+    private readonly SynchronizationContext? _syncContext;
     private bool _isRunning;
     private string _errorMessage = "";
 
@@ -54,6 +55,7 @@ public class MainWindowViewModel : INotifyPropertyChanged
     {
         inputSim ??= new Win32InputSimulator();
         buttonState ??= new Win32ButtonStateProvider();
+        _syncContext = SynchronizationContext.Current;
         _coordinator = new MacroCoordinator(inputSim, buttonState);
         _coordinator.OnWorkerError += OnWorkerError;
         ToggleCommand = new RelayCommand(Toggle);
@@ -61,6 +63,14 @@ public class MainWindowViewModel : INotifyPropertyChanged
     }
 
     private void OnWorkerError(string message)
+    {
+        if (_syncContext != null)
+            _syncContext.Post(_ => ApplyWorkerError(message), null);
+        else
+            ApplyWorkerError(message);
+    }
+
+    private void ApplyWorkerError(string message)
     {
         ErrorMessage = message;
         IsRunning = false;
@@ -77,16 +87,13 @@ public class MainWindowViewModel : INotifyPropertyChanged
 
         ErrorMessage = "";
         _coordinator.StartAll();
-        IsRunning = true;
+        IsRunning = _coordinator.AnyRunning;
     }
 
     public void Shutdown()
     {
         _coordinator.OnWorkerError -= OnWorkerError;
-
-        if (_coordinator.AnyRunning)
-            _coordinator.StopAll();
-
+        _coordinator.StopAll();
         IsRunning = false;
     }
 

@@ -1,14 +1,14 @@
 # AkiMacro — Windows Macro Automation Tool
 
 [![Website](https://img.shields.io/badge/site-akiromusic.github.io-6D82FF)](https://akiromusic.github.io/AkiMacro/)
-General-purpose mouse macro tool | Author: AkiMacro | Version 1.2.0
+General-purpose mouse macro tool | Author: AkiMacro | Version 1.3.0
 
 ## Features
 
 | Side Button | Function | Description |
 |------|------|------|
-| **X1** | Auto Rotation | While held, moves the mouse smoothly to the right; 20ms polling, 20 micro-steps |
-| **X2** | Two-Button Macro | Left button held → right button tap → release, repeated twice |
+| **X1** | Auto Rotation | While held, each sweep moves the mouse 1920px to the right (20 micro-steps of 96px, about 300ms at Windows' default timer resolution); polls every 20ms until released |
+| **X2** | Two-Button Macro | While held, repeats a round of two cycles: left button down → ~200ms → right button down/up → ~140ms → left button up → ~130ms (~0.9s per round) |
 
 ## System Requirements
 
@@ -41,11 +41,14 @@ AkiMacro.sln
 ├── AboutWindow.xaml / .cs       # About window
 ├── SettingsWindow.xaml / .cs    # Settings window (read-only display)
 ├── app.manifest                 # Administrator privilege manifest
+├── DESIGN.md                    # UI design specification
+├── LICENSE                      # MIT License
 ├── ViewModels/
 │   └── MainWindowViewModel.cs   # MVVM ViewModel
 ├── Interop/                     # Win32 P/Invoke
 │   ├── Win32Input.cs            # SendInput / GetAsyncKeyState
-│   └── Win32Structs.cs          # INPUT / MOUSEINPUT structs
+│   ├── Win32Structs.cs          # INPUT / MOUSEINPUT structs
+│   └── Win32Dwm.cs              # DWM backdrop / dark-mode attributes
 ├── Input/                       # Input abstraction layer
 │   ├── IInputSimulator.cs       # Simulation interface
 │   ├── IButtonStateProvider.cs  # Button state interface
@@ -58,6 +61,7 @@ AkiMacro.sln
 │   ├── MacroCoordinator.cs      # Coordinator
 │   └── InputLock.cs             # Global input lock
 ├── Styles/Theme.xaml            # Dark theme resources
+├── docs/                        # GitHub Pages landing site
 ├── tests/                       # xUnit tests
 ├── app.ico                      # Application icon
 ├── logo.png                     # UI icon
@@ -91,14 +95,14 @@ This tool is for learning and entertainment purposes only. Do not use it for any
 
 # AkiMacro
 
-通用鼠标宏工具 | 作者：AkiMacro | 版本 1.2.0
+通用鼠标宏工具 | 作者：AkiMacro | 版本 1.3.0
 
 ## 功能
 
 | 侧键 | 功能 | 说明 |
 |------|------|------|
-| **X1** | 自动旋转 | 按住时鼠标平滑向右移动，20ms 轮询，20 个微步 |
-| **X2** | 双键宏 | 左键按住 → 右键点按 → 松开，循环两次 |
+| **X1** | 自动旋转 | 按住时每次扫动向鼠标向右移动 1920px（20 个 96px 微步，Windows 默认计时精度下约 300ms）；每 20ms 轮询一次直至松开 |
+| **X2** | 双键宏 | 按住 X2 时持续循环执行（每轮 2 个循环，每轮约 0.9 秒）：左键按下 → 约 200ms → 右键按下/松开 → 约 140ms → 左键松开 → 约 130ms |
 
 ## 系统要求
 
@@ -131,11 +135,14 @@ AkiMacro.sln
 ├── AboutWindow.xaml / .cs       # 关于窗口
 ├── SettingsWindow.xaml / .cs    # 设置窗口（只读展示）
 ├── app.manifest                 # 管理员权限清单
+├── DESIGN.md                    # UI 设计规范
+├── LICENSE                      # MIT 许可证
 ├── ViewModels/
 │   └── MainWindowViewModel.cs   # MVVM ViewModel
 ├── Interop/                     # Win32 P/Invoke
 │   ├── Win32Input.cs            # SendInput / GetAsyncKeyState
-│   └── Win32Structs.cs          # INPUT / MOUSEINPUT 结构体
+│   ├── Win32Structs.cs          # INPUT / MOUSEINPUT 结构体
+│   └── Win32Dwm.cs              # DWM 背景材质 / 深色模式属性
 ├── Input/                       # 输入抽象层
 │   ├── IInputSimulator.cs       # 模拟接口
 │   ├── IButtonStateProvider.cs  # 按键状态接口
@@ -148,6 +155,7 @@ AkiMacro.sln
 │   ├── MacroCoordinator.cs      # 协调器
 │   └── InputLock.cs             # 全局输入锁
 ├── Styles/Theme.xaml            # 深色主题资源
+├── docs/                        # GitHub Pages 落地页
 ├── tests/                       # xUnit 测试
 ├── app.ico                      # 应用图标
 ├── logo.png                     # UI 图标

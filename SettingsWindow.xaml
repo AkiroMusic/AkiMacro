@@ -51,7 +51,7 @@
             <!-- Settings Content -->
             <StackPanel Grid.Row="1" Margin="0,8,0,0">
                 <!-- Resolution -->
-                <TextBlock Text="旋转宏分辨率"
+                <TextBlock Text="旋转位移"
                            FontSize="12"
                            FontWeight="SemiBold"
                            Foreground="{StaticResource TextSecondary}"
@@ -67,7 +67,7 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="1920 × 1080"
+                        <TextBlock Text="旋转位移基准 1920px"
                                    FontSize="12"
                                    Foreground="{StaticResource TextPrimary}"
                                    VerticalAlignment="Center"/>

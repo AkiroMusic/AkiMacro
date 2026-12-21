@@ -10,6 +10,7 @@
     <AssemblyName>AkiMacro</AssemblyName>
     <RootNamespace>AkiMacro</RootNamespace>
     <Authors>AkiMacro</Authors>
+    <Version>1.3.0</Version>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>

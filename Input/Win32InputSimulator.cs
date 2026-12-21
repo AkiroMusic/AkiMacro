@@ -43,7 +43,7 @@ public class Win32InputSimulator : IInputSimulator
             CreateMouseInput(MouseEventFlags.MOUSEEVENTF_RIGHTUP)
         };
         var result = NativeMethods.SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<INPUT>());
-        return result != 0;
+        return result == inputs.Length;
     }
 
     public bool LeftButtonDown()

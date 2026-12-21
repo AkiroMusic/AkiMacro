@@ -5,18 +5,41 @@ namespace AkiMacro.Tests;
 
 public class FakeInputSimulator : IInputSimulator
 {
-    public List<string> CallLog { get; } = new();
+    private readonly List<string> _log = new();
+    private readonly object _sync = new();
+
+    public IReadOnlyList<string> CallLog
+    {
+        get
+        {
+            lock (_sync)
+                return _log.ToArray();
+        }
+    }
+
+    public int Count
+    {
+        get
+        {
+            lock (_sync)
+                return _log.Count;
+        }
+    }
+
     public bool ReturnValue { get; set; } = true;
     public int? FailAfterCallCount { get; set; }
     private int _callCount;
 
     private bool TrackAndReturn(string call)
     {
-        CallLog.Add(call);
-        _callCount++;
-        if (FailAfterCallCount.HasValue && _callCount > FailAfterCallCount.Value)
-            return false;
-        return ReturnValue;
+        lock (_sync)
+        {
+            _log.Add(call);
+            _callCount++;
+            if (FailAfterCallCount.HasValue && _callCount > FailAfterCallCount.Value)
+                return false;
+            return ReturnValue;
+        }
     }
 
     public bool MoveMouseBy(int deltaX, int deltaY)
@@ -51,7 +74,10 @@ public class FakeInputSimulator : IInputSimulator
 
     public void Clear()
     {
-        CallLog.Clear();
-        _callCount = 0;
+        lock (_sync)
+        {
+            _log.Clear();
+            _callCount = 0;
+        }
     }
 }

@@ -159,7 +159,7 @@
                                            FontSize="14"
                                            FontWeight="SemiBold"
                                            Foreground="{StaticResource TextPrimary}"/>
-                                <TextBlock Text="龙王自动旋转"
+                                <TextBlock Text="自动旋转"
                                            FontSize="11"
                                            Foreground="{StaticResource TextSecondary}"
                                            Margin="0,4,0,0"/>
@@ -193,7 +193,7 @@
                                            FontSize="14"
                                            FontWeight="SemiBold"
                                            Foreground="{StaticResource TextPrimary}"/>
-                                <TextBlock Text="双玛头宏"
+                                <TextBlock Text="双键宏"
                                            FontSize="11"
                                            Foreground="{StaticResource TextSecondary}"
                                            Margin="0,4,0,0"/>
